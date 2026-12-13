@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Cancha Las Malvinas",
+    "location": "Barranquilla, Atlántico",
+    "description": "Generación solar sobre la cubierta de una cancha deportiva e integración de equipos de conversión y protección.",
+    "file": "malvinas-fondo-blanco",
+    "lat": 10.987,
+    "lon": -74.789
+  },
+  {
+    "title": "Banco Agrario de Colombia",
+    "location": "Sopetrán, Antioquia",
+    "description": "Izaje e instalación de módulos solares sobre cubierta y montaje del tablero eléctrico.",
+    "file": "sopetran-fondo-blanco",
+    "lat": 6.501,
+    "lon": -75.745
+  },
+  {
+    "title": "Banco Agrario de Colombia",
+    "location": "Yaguará, Huila",
+    "description": "Instalación de paneles sobre teja de barro, conexión del inversor y montaje de protecciones eléctricas.",
+    "file": "yaguara-antes-despues",
+    "lat": 2.664,
+    "lon": -75.518
+  }
+]

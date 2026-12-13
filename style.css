@@ -8,3 +8,27 @@ main .section h1{font-size:clamp(2rem,4vw,3.3rem)}
 nav a[aria-current=page]:not(.btn){color:#087537;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:9px}
 nav .btn[aria-current=page]{box-shadow:inset 0 0 0 2px #087537}
 @media(min-width:801px) and (max-width:980px){nav{gap:15px;font-size:1rem}nav .btn{padding:10px}}
+
+main>.hero{flex:none;min-height:calc(100svh - 86px)}
+.coverage{background:#f6faf8}
+.coverage-layout{display:grid;grid-template-columns:45% 53%;gap:0 2%;padding:72px 0;align-items:center}
+.map-copy{align-self:end}
+.places{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.places button{padding:8px 15px;border:1px solid #bdceca;border-radius:24px;background:white;font-size:1rem}
+.places button:hover{border-color:#087537}
+.places button[aria-pressed=true]{background:#086637;color:white;border-color:#086637}
+.map-info{border-top:1px solid #c8dbd1;padding-top:24px;align-self:start}
+.map-info h3{margin:12px 0}
+.country{grid-area:1/2/3/3;position:relative;aspect-ratio:500/450;background:url(/colombia.svg) center/contain no-repeat;width:100%}
+.point{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;padding:0}
+.point::before{content:"";width:13px;height:13px;border:3px solid white;background:#127744;box-shadow:0 1px 5px #082c2744;border-radius:50%}
+.point b{position:absolute;left:calc(50% + 16px);white-space:nowrap;background:white;padding:3px 10px;border-radius:5px;box-shadow:0 2px 8px #082c2714;font-size:clamp(.875rem,1.2vw,1rem)}
+.point[aria-pressed=true]::before,.point:hover::before{background:#99dc32;border-color:#083927;box-shadow:0 0 0 6px #65ba3640}
+.point[aria-pressed=true] b,.point:hover b{background:#082036;color:white}
+@media(max-width:800px){
+.coverage-layout{display:flex;flex-direction:column;padding:48px 0}
+.country{max-width:480px}
+.map-info,.map-copy{width:100%}
+.places button{font-size:.9rem;padding:7px 10px}
+main>.hero{min-height:calc(100svh - 74px)}
+}
