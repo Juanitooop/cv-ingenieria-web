@@ -1,6 +1,6 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
-import {Mail,MapPin,Sun,HardHat,Settings,ClipboardCheck,ChartColumn,MessagesSquare,Menu,X} from 'lucide-react'
+import {Sun,HardHat,Settings,ClipboardCheck,ChartColumn,MessagesSquare,Menu,X} from 'lucide-react'
 
 const services = [
  [Sun,'Diseño eléctrico','Diseñamos sistemas eléctricos y fotovoltaicos según el consumo, el espacio disponible y las condiciones del sitio.'],
@@ -10,10 +10,10 @@ const services = [
  [ChartColumn,'Estudios y análisis','Evaluamos las condiciones técnicas de tu instalación para orientar decisiones de inversión y mejora.'],
  [MessagesSquare,'Consultoría','Comparamos alternativas de suministro y generación para que elijas una solución viable para tu operación.']
 ]
-import projects from './projects.json'
+import {About,Services,Projects,Contact,Process} from './Interior.jsx'
 import HomeStory from './HomeStory.jsx'
 import ProjectMap from './ProjectMap.jsx'
-const email='info@cv-ingenieros.com'
+
 import {pages, url} from './pages.js'
 
 const route = window.location.pathname.split('/')[1]
@@ -23,9 +23,6 @@ if (page === 'inicio' && Object.hasOwn(pages, legacy)) window.location.replace(u
 
 function App(){
  const [open,toggle]=React.useState(false)
- const [selected,select]=React.useState(0)
- const {title,location,description,file}=projects[selected]
- const sheet='/proyecto-'+file+'.png'
  return <>
  <header><div className="wrap bar">
  <a href="/" onClick={()=>toggle(false)}><img src="/logo.png" width="112" alt="CV Ingeniería S.A.S."/></a>
@@ -43,13 +40,12 @@ function App(){
  <p>Diseñamos y construimos instalaciones eléctricas y sistemas solares fotovoltaicos en Colombia.</p>
  <div className="actions"><a className="btn" href="/contacto/">Cotizar un proyecto</a><a className="outline" href="/proyectos/">Ver proyectos</a></div>
  </div></section>}
- {page === 'inicio' && <><HomeStory services={services}/><ProjectMap/><section className="home-cta"><div className="wrap"><h2>¿Tienes un proyecto en mente?</h2><a className="btn" href="/contacto/">Hablemos de tu proyecto</a></div></section></>}
- {page === 'nosotros' && <section id="nosotros" className="wrap split section"><div><small>Quiénes somos</small><h1>Ingeniería en campo</h1><p>Somos una empresa colombiana con más de 15 años de experiencia en el sector eléctrico. Acompañamos a nuestros clientes desde los estudios iniciales hasta el montaje y mantenimiento de sus instalaciones.</p><p>En cada obra cuidamos la seguridad del equipo, la calidad del montaje y el uso eficiente de la energía.</p></div><img loading="lazy" src="/equipo.png" alt="Técnicos de CV Ingeniería con sus equipos de trabajo"/></section>}
- {page === 'servicios' && <section id="servicios"><div className="wrap section"><small>Servicios</small><h1>¿Qué necesita tu proyecto?</h1><div className="grid">{services.map(([Icon,name,copy])=><article key={name}><Icon size={30}/><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>}
- {page === 'proyectos' && <section id="proyectos" className="wrap section"><small>Proyectos destacados</small><h1>Energía solar en Colombia</h1>
- <div className="tabs">{projects.map(({location:place},i)=><button key={place} aria-pressed={i===selected} onClick={()=>select(i)}>{place.split(',')[0]}</button>)}</div>
- <div className="split project" aria-live="polite"><a href={sheet} target="_blank" rel="noreferrer"><img loading="lazy" src={selected?sheet:'/cancha.png'} alt={'Ampliar ficha de '+location}/></a><div><span><MapPin size={18}/>{location}</span><h3>{title}</h3><p>{description}</p><a className="link" href={sheet} target="_blank" rel="noreferrer">Ver ficha completa</a></div></div></section>}
- {page === 'contacto' && <section id="contacto"><div className="wrap section"><small>Contacto</small><h1>¿Tienes un proyecto en mente?</h1><p>Cuéntanos dónde está tu proyecto y qué necesitas. Nuestro equipo te orientará.</p><a className="btn" href={'mailto:'+email+'?subject=Consulta%20de%20proyecto'}><Mail size={20}/>{email}</a></div></section>}</main>
+ {page === 'inicio' && <><HomeStory services={services}/><Process/><ProjectMap/></>}
+ {page === 'nosotros' && <About/>}
+ {page === 'servicios' && <Services services={services}/>}
+ {page === 'proyectos' && <Projects/>}
+ {page === 'contacto' && <Contact services={services}/>}
+ {page !== 'contacto' && <section className="home-cta"><div className="wrap"><h2>¿Tienes un proyecto en mente?</h2><a className="btn" href="/contacto/">Solicitar cotización</a></div></section>}</main>
  <footer className="wrap">© {new Date().getFullYear()} CV Ingeniería S.A.S. · Colombia <a href="/">Volver al inicio</a></footer></>
 }
 createRoot(document.getElementById('root')).render(<App/>)

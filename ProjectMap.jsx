@@ -25,7 +25,7 @@ export default function ProjectMap(){
         <span><MapPin size={18}/>{selected.location}</span>
         <h3>{selected.title}</h3>
         <p>{selected.description}</p>
-        <a className="link" href={'/proyecto-'+selected.file+'.png'} target="_blank" rel="noreferrer">Ver ficha del proyecto</a>
+        <a className="link" href={'/proyectos/?obra='+selected.file}>Ver ficha del proyecto</a>
       </div>
     </div>
   </section>

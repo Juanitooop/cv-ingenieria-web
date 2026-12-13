@@ -9,7 +9,7 @@ export default function HomeStory({services}){
       <div>
         <small>Nuestra trayectoria</small>
         <h2 id="story-title">Más de <strong>15 años</strong> aportando al desarrollo energético del país</h2>
-        <p>Desde la cubierta de una cancha en Barranquilla hasta las oficinas del Banco Agrario en Sopetrán y Yaguará, adaptamos cada instalación al espacio y a las necesidades de quienes lo usan.</p>
+        <p>En CV Ingeniería S.A.S. integramos el diseño eléctrico, la construcción y la supervisión de obras. Analizamos la demanda de energía y la infraestructura de cada sede para definir qué adecuaciones requiere y evaluar el potencial de generación solar.</p>
         <a className="link" href="/nosotros/">Conoce a CV Ingeniería</a>
       </div>
     </section>

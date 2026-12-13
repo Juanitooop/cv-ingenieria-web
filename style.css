@@ -63,3 +63,32 @@ main>.hero{min-height:calc(100svh - 74px)}
 .service-row p:not([hidden]),.map-info{animation:reveal .28s ease-out}
 @keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+.split>*,.grid>*{min-width:0}
+.intro,.case p,.faq p{max-width:72ch}
+.commitments h3{color:#a3e645;margin:22px 0 10px;font-size:1.35rem}
+.commitments p{margin-left:0}
+.process{counter-reset:phase}
+.process article:before{counter-increment:phase;content:counter(phase,decimal-leading-zero);color:#087537;font-weight:750;letter-spacing:.1em}
+.catalog{align-items:stretch;gap:24px}
+.catalog article{display:flex;flex-direction:column;background:white;border:1px solid #dae6df;border-radius:14px;padding:clamp(18px,2vw,32px)}
+.catalog h2{font-size:1.55rem}
+.catalog p{margin:0 0 18px;font-size:1rem}
+.catalog a{margin-top:auto}
+.faq details{border-bottom:1px solid #cad8d4}
+.faq summary{padding:20px 0;font-weight:650;cursor:pointer}
+.faq summary:hover,.faq details[open] summary{color:#087537}
+.faq p{margin-top:0}
+.tabs a{padding:10px 14px;border-bottom:3px solid #dae4e0}
+.tabs a[aria-current],.tabs a:hover{border-color:#158442;color:#086b33;font-weight:700}
+.case{margin-top:42px;padding:clamp(20px,4vw,46px);background:#f2f7f5;border-left:4px solid #96da32}
+.case h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+.case div{color:#086637;font-weight:650}
+#contacto p{color:#d5e2e8}
+.direct{display:inline-flex;gap:9px;align-items:center;color:#a3e645;font-weight:650;font-size:1rem}
+#contacto form{background:white;border-radius:16px;color:#081b30;padding:clamp(20px,3vw,40px);display:grid;gap:16px;grid-template-columns:100%;font-size:1rem}
+#contacto label{font-weight:650}
+#contacto form div{font-size:.9rem;color:#425567}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:11px;font:400 16px/1.4 inherit;font-family:inherit;font-size:16px;border:1px solid #abbdb6;border-radius:6px;background:white;color:#081b30}
+textarea{resize:vertical}
+@media(max-width:980px){.catalog{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.catalog{grid-template-columns:1fr}.tabs{gap:4px}.tabs a{font-size:.91rem;padding:11px 5px}}
