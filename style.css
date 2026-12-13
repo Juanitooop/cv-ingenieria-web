@@ -32,3 +32,34 @@ main>.hero{flex:none;min-height:calc(100svh - 86px)}
 .places button{font-size:.9rem;padding:7px 10px}
 main>.hero{min-height:calc(100svh - 74px)}
 }
+.story,.expertise-layout{display:grid;grid-template-columns:1fr 1.08fr;gap:8%;align-items:center;padding:clamp(56px,7vw,110px) 0}
+.story-photo{position:relative;margin:0 14px 14px 0}
+.story-photo:before{content:"";position:absolute;inset:40% -14px -14px 30%;background:#96da32;border-radius:14px}
+.story-photo img{display:block;position:relative;width:100%;border-radius:14px;aspect-ratio:1.14;object-fit:cover}
+.story strong{color:#087537;white-space:nowrap}
+.story p,.expertise p{margin:22px 0 28px}
+.expertise{background:linear-gradient(110deg,#071929 40%,#0b3040);color:white}
+.expertise small,.service-row svg{color:#a3e645}
+.expertise p{color:#d5e2e8}
+.expertise .outline{display:inline-flex}
+.service-row{border-top:1px solid #ffffff38}
+.service-row:last-child{border-bottom:1px solid #ffffff38}
+.service-row h3{margin:0}
+.service-row button{width:100%;display:flex;align-items:center;gap:16px;color:white;font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:650;padding:20px 0;text-align:left}
+.service-row button:hover,.service-row button[aria-expanded=true]{color:#a3e645}
+.service-row svg{flex:none}
+.service-row svg:last-child{margin-left:auto;width:19px}
+.service-row p{margin:0 22px 22px 40px;font-size:1rem}
+.home-cta{background:#0a2033;color:white}
+.home-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:56px 0}
+.home-cta h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:0}
+@media(max-width:800px){
+.story,.expertise-layout{grid-template-columns:1fr;gap:36px}
+.story-photo{order:2}
+.home-cta .wrap{flex-direction:column;align-items:start}
+.story h2,.expertise h2,.coverage h2{font-size:clamp(1.9rem,7.8vw,2.65rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+.service-row p:not([hidden]),.map-info{animation:reveal .28s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}

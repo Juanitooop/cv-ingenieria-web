@@ -11,6 +11,7 @@ const services = [
  [MessagesSquare,'Consultoría','Comparamos alternativas de suministro y generación para que elijas una solución viable para tu operación.']
 ]
 import projects from './projects.json'
+import HomeStory from './HomeStory.jsx'
 import ProjectMap from './ProjectMap.jsx'
 const email='info@cv-ingenieros.com'
 import {pages, url} from './pages.js'
@@ -42,8 +43,8 @@ function App(){
  <p>Diseñamos y construimos instalaciones eléctricas y sistemas solares fotovoltaicos en Colombia.</p>
  <div className="actions"><a className="btn" href="/contacto/">Cotizar un proyecto</a><a className="outline" href="/proyectos/">Ver proyectos</a></div>
  </div></section>}
- {page === 'inicio' && <ProjectMap/>}
- {page === 'nosotros' && <section id="nosotros" className="wrap split section"><div><small>Quiénes somos</small><h1>Ingeniería en campo</h1><p>Somos una empresa colombiana con más de 10 años de experiencia en el sector eléctrico. Acompañamos a nuestros clientes desde los estudios iniciales hasta el montaje y mantenimiento de sus instalaciones.</p><p>En cada obra cuidamos la seguridad del equipo, la calidad del montaje y el uso eficiente de la energía.</p></div><img loading="lazy" src="/equipo.png" alt="Técnicos de CV Ingeniería con sus equipos de trabajo"/></section>}
+ {page === 'inicio' && <><HomeStory services={services}/><ProjectMap/><section className="home-cta"><div className="wrap"><h2>¿Tienes un proyecto en mente?</h2><a className="btn" href="/contacto/">Hablemos de tu proyecto</a></div></section></>}
+ {page === 'nosotros' && <section id="nosotros" className="wrap split section"><div><small>Quiénes somos</small><h1>Ingeniería en campo</h1><p>Somos una empresa colombiana con más de 15 años de experiencia en el sector eléctrico. Acompañamos a nuestros clientes desde los estudios iniciales hasta el montaje y mantenimiento de sus instalaciones.</p><p>En cada obra cuidamos la seguridad del equipo, la calidad del montaje y el uso eficiente de la energía.</p></div><img loading="lazy" src="/equipo.png" alt="Técnicos de CV Ingeniería con sus equipos de trabajo"/></section>}
  {page === 'servicios' && <section id="servicios"><div className="wrap section"><small>Servicios</small><h1>¿Qué necesita tu proyecto?</h1><div className="grid">{services.map(([Icon,name,copy])=><article key={name}><Icon size={30}/><h3>{name}</h3><p>{copy}</p></article>)}</div></div></section>}
  {page === 'proyectos' && <section id="proyectos" className="wrap section"><small>Proyectos destacados</small><h1>Energía solar en Colombia</h1>
  <div className="tabs">{projects.map(({location:place},i)=><button key={place} aria-pressed={i===selected} onClick={()=>select(i)}>{place.split(',')[0]}</button>)}</div>

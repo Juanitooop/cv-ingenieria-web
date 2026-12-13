@@ -21,7 +21,7 @@ export default function ProjectMap(){
           <b>{p.location.split(',')[0]}</b>
         </button>)}
       </div>
-      <div className="map-info" aria-live="polite">
+      <div key={selected.file} className="map-info" aria-live="polite">
         <span><MapPin size={18}/>{selected.location}</span>
         <h3>{selected.title}</h3>
         <p>{selected.description}</p>
@@ -30,3 +30,4 @@ export default function ProjectMap(){
     </div>
   </section>
 }
+
